@@ -1,0 +1,36 @@
+2026-12-16T09:10:01Z INFO erp-billing-api Health check passed active_connections=4 pool_max=20
+2026-12-16T09:10:15Z INFO erp-billing-api Invoice batch #10412 processed duration_ms=142
+2026-12-16T09:10:42Z INFO erp-billing-api Invoice batch #10413 processed duration_ms=165
+2026-12-16T09:11:05Z INFO erp-billing-api Active worker threads=8 memory_mb=512
+2026-12-16T09:11:29Z INFO erp-billing-api Invoice batch #10414 processed duration_ms=151
+2026-12-16T09:11:54Z WARNING erp-billing-api Slow SQL query detected on ledger_entries duration_ms=2150
+2026-12-16T09:12:08Z INFO erp-billing-api Invoice batch #10415 processed duration_ms=198
+2026-12-16T09:12:33Z INFO erp-billing-api Health check passed active_connections=7 pool_max=20
+2026-12-16T09:12:51Z WARNING erp-billing-api Connection pool utilization reached 75% (15/20)
+2026-12-16T09:13:04Z INFO erp-billing-api Invoice batch #10416 processed duration_ms=412
+2026-12-16T09:13:22Z WARNING erp-billing-api Connection pool utilization reached 85% (17/20)
+2026-12-16T09:13:45Z INFO erp-billing-api Retrying ledger lock acquisition attempt=1
+2026-12-16T09:14:02Z WARNING erp-billing-api Connection pool utilization reached 95% (19/20)
+2026-12-16T09:14:19Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=7a2f18c1-443a-4b11-9e12-1199aabbccdd
+2026-12-16T09:14:35Z INFO erp-billing-api Health check degraded active_connections=20 pool_max=20
+2026-12-16T09:15:01Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=8b3f18c1-443a-4b11-9e12-2299aabbccdd
+2026-12-16T09:15:04Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=9c4f18c1-443a-4b11-9e12-3399aabbccdd
+2026-12-16T09:15:07Z CRITICAL erp-billing-api HTTP 503 Service Unavailable returned on POST /v2/invoices/batch Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c
+2026-12-16T09:15:11Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=1d5f18c1-443a-4b11-9e12-4499aabbccdd
+2026-12-16T09:15:15Z CRITICAL erp-billing-api Database pool exhausted for connection_string=postgresql://erp_svc:SuperSecretPass99!@db-internal:5432/billing
+2026-12-16T09:15:19Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=2e6f18c1-443a-4b11-9e12-5599aabbccdd
+2026-12-16T09:15:24Z CRITICAL erp-billing-api HTTP 503 Service Unavailable returned on POST /v2/invoices/batch worker=3
+2026-12-16T09:15:29Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=3f7f18c1-443a-4b11-9e12-6699aabbccdd
+2026-12-16T09:15:33Z CRITICAL erp-billing-api Circuit breaker OPEN for billing_db_primary consecutive_failures=12
+Traceback (most recent call last):
+  File "/srv/erp/billing/invoice_service.py", line 218, in generate_monthly_batch
+    with db_engine.connect() as conn:
+  File "/srv/erp/.venv/lib/python3.12/site-packages/sqlalchemy/pool/impl.py", line 179, in _do_get
+    raise exc.TimeoutError("QueuePool limit of size 20 overflow 10 reached, connection timed out")
+sqlalchemy.exc.TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s
+2026-12-16T09:15:48Z ERROR erp-billing-api TimeoutError: QueuePool limit of size 20 overflow 10 reached, connection timed out after 30.00s request_id=4a8f18c1-443a-4b11-9e12-7799aabbccdd
+2026-12-16T09:16:05Z WARNING erp-billing-api Emergency read-only fallback engaged while pool drains
+2026-12-16T09:16:28Z INFO erp-billing-api Idle transactions terminated by statement_timeout=15000ms
+2026-12-16T09:16:50Z INFO erp-billing-api Health check passed active_connections=9 pool_max=20
+2026-12-16T09:17:12Z INFO erp-billing-api Invoice batch #10417 processed duration_ms=178
+2026-12-16T09:17:44Z INFO erp-billing-api Health check passed active_connections=6 pool_max=20

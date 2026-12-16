@@ -1,0 +1,15 @@
+timestamp,level,service,message
+2026-12-16T10:00:02Z,INFO,sso-gateway,OAuth callback succeeded for user finance-01
+2026-12-16T10:00:30Z,INFO,sso-gateway,OAuth callback succeeded for user ops-04
+2026-12-16T10:01:10Z,INFO,sso-gateway,Session token refreshed successfully
+2026-12-16T10:02:05Z,WARNING,sso-gateway,JWKS cache nearing TTL expiration
+2026-12-16T10:03:01Z,ERROR,sso-gateway,AUTH_ERR_401 Invalid JWT signing certificate thumbprint
+2026-12-16T10:03:05Z,ERROR,sso-gateway,AUTH_ERR_401 Invalid JWT signing certificate thumbprint
+2026-12-16T10:03:09Z,ERROR,sso-gateway,AUTH_ERR_401 Invalid JWT signing certificate thumbprint
+2026-12-16T10:03:14Z,CRITICAL,sso-gateway,SSO login failure rate exceeded 80% for hr-portal
+2026-12-16T10:03:20Z,CRITICAL,sso-gateway,SSO login failure rate exceeded 85% for hr-portal
+2026-12-16T10:03:26Z,CRITICAL,sso-gateway,Identity provider JWKS refresh returned HTTP 502
+2026-12-16T10:03:35Z,ERROR,sso-gateway,AUTH_ERR_401 Invalid JWT signing certificate thumbprint
+2026-12-16T10:04:10Z,INFO,sso-gateway,Manual JWKS key rotation sync completed
+2026-12-16T10:04:45Z,INFO,sso-gateway,OAuth callback succeeded for user finance-01
+2026-12-16T10:05:12Z,INFO,sso-gateway,OAuth callback succeeded for user hr-02

@@ -1,0 +1,12 @@
+# Internal IT Admin Escalation & Privileged Access Runbook (Restricted)
+
+CLASSIFICATION: IT Support Engineers and Administrators ONLY.
+
+## Escalation Matrix
+- Sev-1 / Critical Incidents: Escalate to On-Call Application Reliability Lead within 15 minutes of breach risk.
+- Break-Glass Credential Rotation: Requires dual approval from IT Operations Administrator and Security Engineering.
+- All emergency ticket overrides must be documented in the incident internal notes and verified against the audit log.
+
+## Incident Closure Policy
+- Never mark an incident as Resolved until the reporter or automated health telemetry confirms restoration.
+- Attach redacted log analysis and generated PDF post-incident report for all Critical (Sev-1) tickets.

@@ -1,0 +1,17 @@
+# Corporate SSO & OAuth Token Expiration Remediation Guide
+
+## Symptoms
+- Users enter a continuous redirect loop when signing in to internal web portals such as the HR Portal or ERP Portal.
+- Gateway logs display `AUTH_ERR_401: Invalid JWT audience or expired signing certificate thumbprint`.
+- Occurs shortly after scheduled Identity Provider (Okta / Entra ID) signing key rotation.
+
+## Root Cause Indicators
+1. Relying-party application caches stale JWKS public keys past the IdP key rollover window.
+2. Server clock skew exceeds the 60-second JWT `nbf`/`exp` tolerance.
+3. Redirect URI mismatch after reverse proxy or TLS termination update.
+
+## Resolution Procedure
+1. Force-refresh the JWKS discovery cache on the SSO gateway (`POST /internal/jwks/refresh` or service reload) after confirming the new key ID (`kid`) in the IdP metadata endpoint.
+2. Verify NTP time synchronization on application hosts (drift must remain under 500ms).
+3. Ask affected users to clear site cookies for the portal domain and retry login in an incognito window to confirm recovery.
+4. Enable automatic background JWKS polling every 15 minutes with graceful unknown-`kid` refetch.

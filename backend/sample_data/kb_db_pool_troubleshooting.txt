@@ -1,0 +1,18 @@
+# Database Connection Pool & HTTP 503 Troubleshooting Runbook
+
+## Symptoms
+- Application endpoints return HTTP 503 Service Unavailable or 504 Gateway Timeout during batch or peak load.
+- Logs contain `QueuePool limit of size 20 overflow 10 reached, connection timed out` or `HikariPool-1 - Connection is not available`.
+- Active database connections remain pegged at 100% of `pool_max`.
+
+## Diagnostic Checklist
+1. Inspect active transactions and lock waits in the database (e.g., `pg_stat_activity` for PostgreSQL or `db.currentOp()` for MongoDB).
+2. Check for long-running unindexed queries on high-write tables such as `ledger_entries` or `invoice_items`.
+3. Verify whether application code holds database connections open across external HTTP calls or unclosed context managers.
+4. Review recent deployments for changes to batch sizes, ORM eager-loading queries, or connection pool settings.
+
+## Verified Remediation Procedures
+1. Enforce `statement_timeout` (e.g., 15s) and `idle_in_transaction_session_timeout` (e.g., 30s) on the database service role.
+2. Wrap all database sessions in deterministic `with` / `try-finally` blocks to guarantee connection return.
+3. Configure bounded pool sizing (`pool_size=25`, `max_overflow=15`, `pool_pre_ping=True`, `pool_recycle=1800`) aligned with database max connection budget.
+4. Move heavy invoice batch jobs onto asynchronous background queues with bounded concurrency rather than synchronous API worker threads.
