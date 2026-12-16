@@ -43,7 +43,22 @@ cp .env.example .env
 
 Update `JWT_SECRET_KEY` and `JWT_REFRESH_SECRET_KEY`. To enable an external LLM provider, set `LLM_PROVIDER` (`openai`, `gemini`, `anthropic`, or `ollama`) and its matching API key in `.env`. By default, `LLM_PROVIDER=heuristic` runs safely with deterministic structured analysis and zero external API charges.
 
-### 2. Run with Docker Compose
+### 2. One-Command Launcher (Recommended for Local Dev)
+
+```powershell
+# Windows (PowerShell or double-click run.bat)
+.\run.ps1                  # Start backend (8000) + frontend (5173)
+.\run.ps1 -Seed            # Seed demo users, incidents, logs & KB docs, then start
+.\run.ps1 -Docker          # Build and run the full Docker Compose stack
+```
+
+```bash
+# macOS / Linux
+chmod +x run.sh
+./run.sh --seed
+```
+
+### 3. Run with Docker Compose
 
 ```bash
 docker compose up --build -d
@@ -53,7 +68,7 @@ docker compose exec backend python -m app.seed
 - Web UI: `http://localhost:3000`
 - Backend API & OpenAPI Docs: `http://localhost:8000/api/docs`
 
-### 3. Run Locally (Development)
+### 4. Run Locally (Manual Setup)
 
 ```bash
 # Terminal 1 — Backend
