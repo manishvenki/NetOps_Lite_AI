@@ -1,0 +1,40 @@
+# Core Web Framework
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+email-validator>=2.2.0,<3.0.0
+python-multipart>=0.0.12,<1.0.0
+
+# Database (MongoDB Async)
+motor>=3.6.0,<4.0.0
+pymongo>=4.9.0,<5.0.0
+
+# Security & Authentication
+bcrypt>=4.2.0,<5.0.0
+PyJWT>=2.9.0,<3.0.0
+
+# AI, LangChain, Embeddings & Vector Store (RAG)
+langchain-core>=0.3.0
+langchain-text-splitters>=0.3.0
+langchain-openai>=0.2.0
+langchain-google-genai>=2.0.0
+langchain-anthropic>=0.2.0
+chromadb>=1.0.15,<2.0.0
+sentence-transformers>=3.2.0
+pypdf>=5.0.0,<7.0.0
+httpx>=0.27.0,<1.0.0
+
+# Machine Learning (Anomaly Detection)
+pandas>=2.2.0,<4.0.0
+numpy>=1.26.0,<3.0.0
+scikit-learn>=1.5.0,<2.0.0
+joblib>=1.4.0,<2.0.0
+
+# Report PDF Export
+reportlab>=4.2.0,<5.0.0
+
+# Testing & Quality
+pytest>=8.3.0,<10.0.0
+pytest-asyncio>=0.24.0,<2.0.0
+mongomock-motor>=0.0.34,<1.0.0
